@@ -1,4 +1,4 @@
-const CACHE_NAME = "civil-line-puja-v1";
+const CACHE_NAME = "civil-line-puja-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
