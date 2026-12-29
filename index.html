@@ -6,6 +6,10 @@
 <meta name="hosting-provider" content="Netlify">
 <meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=142e81bf-10a7-40d4-8fcf-268e34aa27b8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8e1424">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/app-icon.svg">
 <meta name="description" content="Civil Line Ganesh Puja Samiti — a family united by faith, devotion and togetherness in Deoghar.">
 <title>Civil Line Ganesh Puja Samiti</title>
 
@@ -3492,6 +3496,16 @@ summary:focus-visible,
 })();
 </script>
 
+<script id="cl-pwa-registration">
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(function (error) {
+        console.error("PWA service worker registration failed:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
 
