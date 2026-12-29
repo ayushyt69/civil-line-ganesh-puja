@@ -1248,6 +1248,113 @@ html{scroll-padding-top:126px}
   html{scroll-padding-top:120px}
 }
 
+
+/* ============================= */
+/* ADMIN WELCOME POPUP */
+/* ============================= */
+#cl-welcome-overlay{
+  position:fixed;inset:0;z-index:2000;
+  display:grid;place-items:center;padding:18px;
+  background:rgba(24,7,9,.62);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;
+  transition:opacity .35s ease,visibility .35s ease;
+}
+#cl-welcome-overlay.is-visible{opacity:1;visibility:visible}
+#cl-welcome-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(370px,100%);padding:29px 24px 23px;
+  text-align:center;color:#fff3dc;
+  border:1px solid rgba(255,225,157,.9);border-radius:20px;
+  background:radial-gradient(ellipse at 50% 0%,#a33b26 0%,#701b19 48%,#3c090d 100%);
+  box-shadow:0 24px 75px rgba(0,0,0,.38),0 0 30px rgba(231,177,82,.2);
+  transform:translateY(24px) scale(.94);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+#cl-welcome-overlay.is-visible #cl-welcome-card{transform:translateY(0) scale(1)}
+#cl-welcome-card:before{
+  content:"";position:absolute;inset:6px;z-index:-1;pointer-events:none;
+  border:1px solid rgba(255,218,139,.35);border-radius:15px;
+  animation:clWelcomeBorderGlow 3s ease-in-out infinite;
+}
+#cl-welcome-card:after{
+  content:"";position:absolute;z-index:-1;top:-65%;left:-90%;width:45%;height:230%;
+  pointer-events:none;transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,239,193,.16),transparent);
+  animation:clWelcomeSweep 6s ease-in-out infinite;
+}
+#cl-welcome-close{
+  position:absolute;top:13px;right:13px;z-index:3;
+  width:30px;height:30px;border:1px solid rgba(255,224,165,.55);
+  border-radius:50%;color:#ffe9bd;background:rgba(40,5,8,.35);
+  font:20px/1 Arial,sans-serif;cursor:pointer;
+  transition:transform .25s ease,background .25s ease;
+}
+#cl-welcome-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.14)}
+#cl-welcome-ornament{color:#f5d28a;font-size:12px;letter-spacing:5px}
+#cl-welcome-emblem{
+  display:grid;place-items:center;width:68px;height:68px;margin:13px auto 9px;
+  border:1px solid rgba(255,222,157,.8);border-radius:50%;
+  color:#ffe1a0;background:radial-gradient(circle,#a84b2b,#5c1114);
+  box-shadow:0 0 0 5px rgba(255,218,139,.08),0 0 25px rgba(255,193,91,.2);
+  font:30px/1 Georgia,serif;
+  animation:clWelcomeFloat 3.2s ease-in-out infinite;
+}
+#cl-welcome-card h2{
+  margin:5px 0 10px;color:#ffe2a0;
+  font:700 32px/1.15 Georgia,serif;
+  text-shadow:0 0 18px rgba(255,197,100,.35);
+  animation:clWelcomeTextGlow 3s ease-in-out infinite;
+}
+#cl-welcome-card .cl-welcome-copy{
+  margin:0;color:#fff0d8;font:13px/1.85 Arial,Helvetica,sans-serif;
+}
+#cl-welcome-card .cl-welcome-copy strong{color:#ffe0a0}
+#cl-welcome-divider{margin:16px 0;color:#eac477;letter-spacing:7px;font-size:13px}
+#cl-welcome-signature{
+  padding-top:13px;border-top:1px solid rgba(255,220,151,.32);
+  color:#f4d9ad;font:12px/1.7 Arial,Helvetica,sans-serif;
+}
+#cl-welcome-signature strong{
+  display:block;color:#ffe2a0;font:700 18px/1.5 Georgia,serif;
+}
+#cl-welcome-signature span{color:#e9c99a;font-size:11px}
+#cl-welcome-enter{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;margin-top:18px;padding:0 23px;border:1px solid #fff0c1;
+  border-radius:999px;color:#54100e;
+  background:linear-gradient(110deg,#d99e3d,#ffe6a4,#d99e3d);
+  background-size:200% auto;font:700 12px Arial,Helvetica,sans-serif;
+  cursor:pointer;box-shadow:0 7px 20px rgba(0,0,0,.15);
+  transition:transform .25s ease,background-position .35s ease,box-shadow .25s ease;
+}
+#cl-welcome-enter:hover{
+  transform:translateY(-2px);background-position:right center;
+  box-shadow:0 10px 25px rgba(0,0,0,.23);
+}
+#cl-welcome-footer{margin-top:14px;color:#f6d48c;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.4px}
+#cl-welcome-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#cl-welcome-particles i{
+  position:absolute;bottom:-15px;color:#ffe0a0;font-style:normal;
+  opacity:0;animation:clWelcomeRise 6s linear infinite;
+}
+#cl-welcome-particles i:nth-child(1){left:9%;animation-delay:0s;font-size:10px}
+#cl-welcome-particles i:nth-child(2){left:24%;animation-delay:2s;font-size:13px}
+#cl-welcome-particles i:nth-child(3){left:43%;animation-delay:1s;font-size:8px}
+#cl-welcome-particles i:nth-child(4){left:64%;animation-delay:3s;font-size:12px}
+#cl-welcome-particles i:nth-child(5){left:82%;animation-delay:1.5s;font-size:9px}
+#cl-welcome-particles i:nth-child(6){left:94%;animation-delay:2.7s;font-size:11px}
+@keyframes clWelcomeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes clWelcomeBorderGlow{0%,100%{box-shadow:inset 0 0 4px rgba(255,218,139,.08)}50%{box-shadow:inset 0 0 17px rgba(255,218,139,.2)}}
+@keyframes clWelcomeSweep{0%,55%{left:-90%}85%,100%{left:150%}}
+@keyframes clWelcomeTextGlow{0%,100%{text-shadow:0 0 8px rgba(255,197,100,.2)}50%{text-shadow:0 0 20px rgba(255,197,100,.55)}}
+@keyframes clWelcomeRise{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:.65}100%{transform:translateY(-390px) rotate(150deg);opacity:0}}
+@media(max-width:390px){#cl-welcome-card{padding:27px 19px 21px}#cl-welcome-card h2{font-size:29px}}
+@media(prefers-reduced-motion:reduce){
+  #cl-welcome-card,#cl-welcome-card:before,#cl-welcome-card:after,
+  #cl-welcome-emblem,#cl-welcome-card h2,#cl-welcome-particles i{animation:none!important;transition:none!important}
+}
+
 </style>
   
 <body>
@@ -3322,6 +3429,68 @@ summary:focus-visible,
 
 
 
+
+
+<div id="cl-welcome-overlay" aria-hidden="true">
+  <section id="cl-welcome-card" role="dialog" aria-modal="true" aria-labelledby="cl-welcome-title" aria-describedby="cl-welcome-message">
+    <div id="cl-welcome-particles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+    <button id="cl-welcome-close" type="button" aria-label="Close welcome message">×</button>
+    <div id="cl-welcome-ornament">✦ &nbsp; ॐ &nbsp; ✦</div>
+    <div id="cl-welcome-emblem" aria-hidden="true">ॐ</div>
+    <h2 id="cl-welcome-title">Welcome!</h2>
+    <p class="cl-welcome-copy" id="cl-welcome-message">
+      Welcome to the official website of<br>
+      <strong>Civil Line Ganesh Puja Samiti.</strong><br><br>
+      We’re delighted to have you here.<br>
+      Explore our website and stay connected.
+    </p>
+    <div id="cl-welcome-divider">✦ ❖ ✦</div>
+    <div id="cl-welcome-signature">
+      Warm regards,
+      <strong>Ayush Khaware</strong>
+      <span>Website Developer &amp; Admin</span>
+    </div>
+    <button id="cl-welcome-enter" type="button">Explore Website <span aria-hidden="true">→</span></button>
+    <div id="cl-welcome-footer">Ganpati Bappa Morya! ✨</div>
+  </section>
+</div>
+<script id="cl-welcome-popup-script">
+(function(){
+  const overlay=document.getElementById("cl-welcome-overlay");
+  const card=document.getElementById("cl-welcome-card");
+  const closeButton=document.getElementById("cl-welcome-close");
+  const enterButton=document.getElementById("cl-welcome-enter");
+  if(!overlay||!card||!closeButton||!enterButton)return;
+
+  let alreadyShown=false;
+  try{alreadyShown=sessionStorage.getItem("clWelcomeSeen")==="1";}catch(error){}
+  if(alreadyShown)return;
+
+  function closeWelcome(){
+    overlay.classList.remove("is-visible");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+    try{sessionStorage.setItem("clWelcomeSeen","1");}catch(error){}
+    window.setTimeout(function(){overlay.remove();},380);
+  }
+
+  closeButton.addEventListener("click",closeWelcome);
+  enterButton.addEventListener("click",closeWelcome);
+  overlay.addEventListener("click",function(event){
+    if(event.target===overlay)closeWelcome();
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&overlay.classList.contains("is-visible"))closeWelcome();
+  });
+
+  window.setTimeout(function(){
+    overlay.classList.add("is-visible");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    closeButton.focus({preventScroll:true});
+  },450);
+})();
+</script>
 
 </body>
 </html>
