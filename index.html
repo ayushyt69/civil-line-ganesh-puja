@@ -1273,12 +1273,12 @@ html{scroll-padding-top:126px}
 }
 #cl-welcome-overlay.is-visible #cl-welcome-card{transform:translateY(0) scale(1)}
 #cl-welcome-card:before{
-  content:"";position:absolute;inset:6px;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:6px;z-index:0;pointer-events:none;
   border:1px solid rgba(255,218,139,.35);border-radius:15px;
   animation:clWelcomeBorderGlow 3s ease-in-out infinite;
 }
 #cl-welcome-card:after{
-  content:"";position:absolute;z-index:-1;top:-65%;left:-90%;width:45%;height:230%;
+  content:"";position:absolute;z-index:0;top:-65%;left:-90%;width:45%;height:230%;
   pointer-events:none;transform:rotate(24deg);
   background:linear-gradient(90deg,transparent,rgba(255,239,193,.16),transparent);
   animation:clWelcomeSweep 6s ease-in-out infinite;
@@ -1333,7 +1333,9 @@ html{scroll-padding-top:126px}
   box-shadow:0 10px 25px rgba(0,0,0,.23);
 }
 #cl-welcome-footer{margin-top:14px;color:#f6d48c;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.4px}
-#cl-welcome-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#cl-welcome-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#cl-welcome-card > :not(#cl-welcome-particles){position:relative;z-index:1}
+#cl-welcome-close{position:absolute;z-index:3}
 #cl-welcome-particles i{
   position:absolute;bottom:-15px;color:#ffe0a0;font-style:normal;
   opacity:0;animation:clWelcomeRise 6s linear infinite;
