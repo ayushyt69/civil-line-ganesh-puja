@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e9"/>
+      <stop offset="1" stop-color="#f1d99e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d879"/>
+      <stop offset="1" stop-color="#bd8525"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#8e1424"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="244" r="174" fill="none" stroke="url(#gold)" stroke-width="12"/>
+  <path d="M256 92c-45 0-79 35-79 78 0 24 10 44 27 59-41 7-72 41-72 83 0 48 38 86 86 86 21 0 39-7 54-20 15 13 34 20 55 20 48 0 86-38 86-86 0-42-31-76-72-83 17-15 27-35 27-59 0-43-34-78-79-78-8 0-16 1-23 4-7-3-15-4-23-4zm0 49c20 0 35 15 35 34 0 18-14 33-33 34l-2 1c-19-2-34-17-34-35 0-19 15-34 34-34zm-64 122c22 0 40 18 40 40v42c0 22-18 40-40 40s-40-18-40-40 18-40 40-40zm128 0c22 0 40 18 40 40s-18 40-40 40-40-18-40-40v-42c0-22 18-40 40-40zm-64 42c15 0 27 12 27 27v67c0 26-12 44-27 44s-27-18-27-44v-67c0-15 12-27 27-27z" fill="#8e1424"/>
+  <path d="M256 202c-7 0-13 6-13 13v29c0 7 6 13 13 13s13-6 13-13v-29c0-7-6-13-13-13z" fill="url(#gold)"/>
+  <path d="M256 62l13 25h-26z" fill="#d6a83f"/>
+  <circle cx="256" cy="63" r="7" fill="#8e1424"/>
+  <text x="256" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#8e1424">GANESH</text>
+</svg>
