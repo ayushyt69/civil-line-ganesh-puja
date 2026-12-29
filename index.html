@@ -1284,9 +1284,12 @@ html{scroll-padding-top:126px}
   animation:clWelcomeSweep 6s ease-in-out infinite;
 }
 #cl-welcome-close{
-  position:absolute;top:13px;right:13px;z-index:3;
-  width:30px;height:30px;border:1px solid rgba(255,224,165,.55);
-  border-radius:50%;color:#ffe9bd;background:rgba(40,5,8,.35);
+  position:absolute !important;
+  top:14px !important;right:14px !important;left:auto !important;bottom:auto !important;
+  z-index:5 !important;display:grid;place-items:center;
+  width:30px;height:30px;margin:0 !important;padding:0;
+  border:1px solid rgba(255,224,165,.65);
+  border-radius:50%;color:#ffe9bd;background:rgba(40,5,8,.48);
   font:20px/1 Arial,sans-serif;cursor:pointer;
   transition:transform .25s ease,background .25s ease;
 }
@@ -3464,15 +3467,10 @@ summary:focus-visible,
   const enterButton=document.getElementById("cl-welcome-enter");
   if(!overlay||!card||!closeButton||!enterButton)return;
 
-  let alreadyShown=false;
-  try{alreadyShown=sessionStorage.getItem("clWelcomeSeen")==="1";}catch(error){}
-  if(alreadyShown)return;
-
   function closeWelcome(){
     overlay.classList.remove("is-visible");
     overlay.setAttribute("aria-hidden","true");
     document.body.style.overflow="";
-    try{sessionStorage.setItem("clWelcomeSeen","1");}catch(error){}
     window.setTimeout(function(){overlay.remove();},380);
   }
 
