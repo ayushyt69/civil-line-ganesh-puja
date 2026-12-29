@@ -1260,7 +1260,7 @@ html{scroll-padding-top:126px}
   position:fixed;inset:0;z-index:2000;
   display:grid;place-items:center;padding:18px;
   background:rgba(24,7,9,.62);
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  
   opacity:0;visibility:hidden;
   transition:opacity .35s ease,visibility .35s ease;
 }
@@ -1279,13 +1279,13 @@ html{scroll-padding-top:126px}
 #cl-welcome-card:before{
   content:"";position:absolute;inset:6px;z-index:0;pointer-events:none;
   border:1px solid rgba(255,218,139,.35);border-radius:15px;
-  animation:clWelcomeBorderGlow 3s ease-in-out infinite;
+  animation:none;
 }
 #cl-welcome-card:after{
   content:"";position:absolute;z-index:0;top:-65%;left:-90%;width:45%;height:230%;
   pointer-events:none;transform:rotate(24deg);
   background:linear-gradient(90deg,transparent,rgba(255,239,193,.16),transparent);
-  animation:clWelcomeSweep 6s ease-in-out infinite;
+  animation:none;
 }
 #cl-welcome-close{
   position:absolute !important;
@@ -1305,13 +1305,13 @@ html{scroll-padding-top:126px}
   color:#ffe1a0;background:radial-gradient(circle,#a84b2b,#5c1114);
   box-shadow:0 0 0 5px rgba(255,218,139,.08),0 0 25px rgba(255,193,91,.2);
   font:30px/1 Georgia,serif;
-  animation:clWelcomeFloat 3.2s ease-in-out infinite;
+  animation:none;
 }
 #cl-welcome-card h2{
   margin:5px 0 10px;color:#ffe2a0;
   font:700 32px/1.15 Georgia,serif;
   text-shadow:0 0 18px rgba(255,197,100,.35);
-  animation:clWelcomeTextGlow 3s ease-in-out infinite;
+  animation:none;
 }
 #cl-welcome-card .cl-welcome-copy{
   margin:0;color:#fff0d8;font:13px/1.85 Arial,Helvetica,sans-serif;
@@ -1345,7 +1345,7 @@ html{scroll-padding-top:126px}
 #cl-welcome-close{position:absolute;z-index:3}
 #cl-welcome-particles i{
   position:absolute;bottom:-15px;color:#ffe0a0;font-style:normal;
-  opacity:0;animation:clWelcomeRise 6s linear infinite;
+  opacity:0;animation:none;
 }
 #cl-welcome-particles i:nth-child(1){left:9%;animation-delay:0s;font-size:10px}
 #cl-welcome-particles i:nth-child(2){left:24%;animation-delay:2s;font-size:13px}
@@ -3487,12 +3487,12 @@ summary:focus-visible,
     if(event.key==="Escape"&&overlay.classList.contains("is-visible"))closeWelcome();
   });
 
-  window.setTimeout(function(){
+  requestAnimationFrame(function(){
     overlay.classList.add("is-visible");
     overlay.setAttribute("aria-hidden","false");
     document.body.style.overflow="hidden";
     closeButton.focus({preventScroll:true});
-  },450);
+  });
 })();
 </script>
 
