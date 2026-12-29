@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Civil Line Ganesh Puja Samiti",
+  "short_name": "Civil Line Puja",
+  "description": "Official website of Civil Line Ganesh Puja Samiti.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e9",
+  "theme_color": "#8e1424",
+  "icons": [
+    {
+      "src": "./assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
