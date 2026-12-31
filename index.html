@@ -548,30 +548,69 @@ h2{
 }
 
 
-/* AUTOMATIC COMMITTEE MEMBER SHOWCASE */
+/* AUTOMATIC COMMITTEE MEMBER CAROUSEL */
 .committee-showcase{
-  position:relative;
-  isolation:isolate;
-  width:min(520px,100%);
-  min-height:0;
+  width:min(850px,100%);
+  height:390px;
   margin:0 auto;
-  padding:12px 16px;
+  padding:10px 0;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.committee-carousel-member{
+  position:absolute;
+  top:10px;
+  left:50%;
+  width:230px;
+  height:350px;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
   text-align:center;
-  overflow:hidden;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  transform:translateX(-50%) scale(.42);
+  opacity:0;
+  filter:blur(8px);
+  pointer-events:none;
+  transition:
+    left 1.05s cubic-bezier(.22,.75,.25,1),
+    transform 1.05s cubic-bezier(.22,.75,.25,1),
+    opacity .85s ease,
+    filter .85s ease;
+  will-change:left,transform,opacity,filter;
 }
-.committee-profile-orbit{display:none;}
-.committee-profile-photo{
-  width:142px;
-  height:142px;
-  margin:0 auto 13px;
+.committee-carousel-member.left{
+  left:16%;
+  transform:translateX(-50%) scale(.68);
+  opacity:.42;
+  filter:blur(4px);
+  z-index:1;
+}
+.committee-carousel-member.center{
+  left:50%;
+  transform:translateX(-50%) scale(1);
+  opacity:1;
+  filter:blur(0);
+  z-index:3;
+}
+.committee-carousel-member.right{
+  left:84%;
+  transform:translateX(-50%) scale(.68);
+  opacity:.42;
+  filter:blur(4px);
+  z-index:2;
+}
+.committee-carousel-member.entering{
+  left:118%;
+  transform:translateX(-50%) scale(.42);
+  opacity:0;
+  filter:blur(8px);
+  z-index:0;
+}
+.committee-carousel-photo{
+  width:176px;
+  height:176px;
+  flex:0 0 auto;
   display:grid;
   place-items:center;
   overflow:hidden;
@@ -583,56 +622,48 @@ h2{
   color:var(--maroon);
   font-size:38px;
   font-weight:800;
-  transition:opacity .25s ease,transform .25s ease;
-  flex:0 0 auto;
 }
-.committee-profile-photo img{
+.committee-carousel-photo img{
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
 }
-.committee-profile-photo.is-changing{
-  opacity:0;
-  transform:scale(.88);
-}
-.committee-profile-name,
-.committee-profile-role{
-  transition:opacity .35s ease,transform .35s ease;
-}
-.committee-profile-name{
-  min-height:36px;
+.committee-carousel-name{
+  margin-top:22px;
   color:var(--maroon);
-  font-size:clamp(23px,4vw,30px);
+  font-size:clamp(21px,3vw,27px);
+  font-weight:900;
   line-height:1.2;
+  white-space:nowrap;
 }
-.committee-profile-role{
-  min-height:24px;
-  margin-top:5px;
+.committee-carousel-role{
+  margin-top:7px;
   color:#85621f;
-  font-size:14px;
+  font-size:13px;
   font-weight:700;
-  letter-spacing:.04em;
+  letter-spacing:.03em;
 }
-.committee-profile-name.is-changing,
-.committee-profile-role.is-changing{
-  opacity:0;
-  transform:translateY(7px);
+.committee-carousel-line{
+  width:48px;
+  height:3px;
+  margin-top:15px;
+  border-radius:999px;
+  background:var(--gold);
 }
-.committee-profile-progress,
-.committee-profile-dots{display:none;}
 @media(max-width:600px){
-  .committee-showcase{
-    min-height:0;
-    padding:10px 12px;
-  }
-  .committee-profile-photo{width:126px;height:126px;margin-bottom:12px}
+  .committee-showcase{height:340px;padding:8px 0;}
+  .committee-carousel-member{width:190px;height:310px;}
+  .committee-carousel-member.left{left:8%;transform:translateX(-50%) scale(.58);opacity:.30;}
+  .committee-carousel-member.center{left:50%;transform:translateX(-50%) scale(1);}
+  .committee-carousel-member.right{left:92%;transform:translateX(-50%) scale(.58);opacity:.30;}
+  .committee-carousel-member.entering{left:125%;}
+  .committee-carousel-photo{width:150px;height:150px;}
+  .committee-carousel-name{font-size:20px;margin-top:19px;}
+  .committee-carousel-role{font-size:12px;}
 }
 @media(prefers-reduced-motion:reduce){
-  .committee-profile-photo,
-  .committee-profile-name,
-  .committee-profile-role,
-  .committee-profile-dots span{transition:none}
+  .committee-carousel-member{transition:none;}
 }
 
 /* GROUP 2026 HIGHLIGHTS + EVENT GALLERY AS ONE VISUAL SECTION */
@@ -1766,13 +1797,11 @@ html{scroll-padding-top:126px}
       <h2>Committee Members</h2>
     </div>
 
-    <div class="committee-showcase" id="committee-showcase" aria-live="polite" aria-atomic="true">
-      <div class="committee-profile-orbit" aria-hidden="true"></div>
-      <div class="committee-profile-photo" id="committee-profile-photo">
-        <img src="assets/committee-members/IMG_20260916_015021.jpg" alt="Devjeet Kumar">
-      </div>
-      <h3 class="committee-profile-name" id="committee-profile-name">Devjeet Kumar</h3>
-      <p class="committee-profile-role" id="committee-profile-role">President</p>
+    <div class="committee-showcase" id="committee-showcase" aria-label="Automatically rotating committee member portraits">
+      <div class="committee-carousel-member left"></div>
+      <div class="committee-carousel-member center"></div>
+      <div class="committee-carousel-member right"></div>
+      <div class="committee-carousel-member entering"></div>
     </div>
   </div>
 </section>
@@ -3362,78 +3391,127 @@ summary:focus-visible,
 
 <script id="committee-auto-rotation">
 (function(){
-  const showcase=document.getElementById("committee-showcase");
-  const photo=document.getElementById("committee-profile-photo");
-  const name=document.getElementById("committee-profile-name");
-  const role=document.getElementById("committee-profile-role");
-  if(!showcase||!photo||!name||!role)return;
+  const carousel=document.getElementById("committee-showcase");
+  if(!carousel)return;
 
-  const members=[{"name":"Devjeet Kumar","role":"President","image":"assets/committee-members/IMG_20260916_015021.jpg","alt":"Devjeet Kumar","initials":null},{"name":"Premjeet Kumar","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014829.jpg","alt":"Premjeet Kumar","initials":null},{"name":"Ayush Khaware","role":"Website & Digital Coordinator","image":"assets/committee-members/IMG_20261120_033001.jpg","alt":"Ayush Khaware","initials":null},{"name":"Ankit Kumar","role":"Committee Member","image":"assets/committee-members/IMG_20260916_015313.jpg","alt":"Ankit Kumar","initials":null},{"name":"Shivam Barnwal","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014847.jpg","alt":"Shivam Barnwal","initials":null},{"name":"Shankar Kumar","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014725.jpg","alt":"Shankar Kumar","initials":null},{"name":"Sachin Dubey","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014743.jpg","alt":"Sachin Dubey","initials":null},{"name":"Shubham Dubey","role":"Committee Member","image":null,"alt":"Shubham Dubey","initials":"NA"},{"name":"Shashank Kumar","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014705.jpg","alt":"Shashank Kumar","initials":null},{"name":"Devesh Gautam","role":"Committee Member","image":"assets/committee-members/IMG_20260916_014814.jpg","alt":"Devesh Gautam","initials":null},{"name":"Madhav","role":"Committee Member","image":null,"alt":"Madhav","initials":"NA"}];
+  const members=[
+    {name:"Devjeet Kumar",role:"President",image:"assets/committee-members/IMG_20260916_015021.jpg"},
+    {name:"Premjeet Kumar",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014829.jpg"},
+    {name:"Ayush Khaware",role:"Website & Digital Coordinator",image:"assets/committee-members/IMG_20261120_033001.jpg"},
+    {name:"Ankit Kumar",role:"Committee Member",image:"assets/committee-members/IMG_20260916_015313.jpg"},
+    {name:"Shivam Barnwal",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014847.jpg"},
+    {name:"Shankar Kumar",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014725.jpg"},
+    {name:"Sachin Dubey",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014743.jpg"},
+    {name:"Shubham Dubey",role:"Committee Member",image:null},
+    {name:"Shashank Kumar",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014705.jpg"},
+    {name:"Devesh Gautam",role:"Committee Member",image:"assets/committee-members/IMG_20260916_014814.jpg"},
+    {name:"Madhav",role:"Committee Member",image:null}
+  ];
 
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
   let current=0;
   let timer=null;
-  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let moving=false;
 
-  // Load each photo once, then reuse the same image element on every rotation.
-  const initialPhoto=photo.querySelector("img");
-  const preloadedImages=members.map((member,index)=>{
-    if(!member.image)return null;
-    if(index===0&&initialPhoto)return initialPhoto;
-    const img=new Image();
-    img.alt=member.alt;
-    img.decoding="async";
-    img.src=member.image;
-    return img;
-  });
+  function makeMember(member,position){
+    const slide=document.createElement("div");
+    slide.className="committee-carousel-member "+position;
 
-  function displayMember(index){
-    const member=members[index];
-    photo.classList.add("is-changing");
-    name.classList.add("is-changing");
-    role.classList.add("is-changing");
+    const photo=document.createElement("div");
+    photo.className="committee-carousel-photo";
 
-    window.setTimeout(function(){
-      if(member.image){
-        photo.replaceChildren(preloadedImages[index]);
-      }else{
-        photo.textContent=member.initials;
-      }
-      name.textContent=member.name;
-      role.textContent=member.role;
-      photo.classList.remove("is-changing");
-      name.classList.remove("is-changing");
-      role.classList.remove("is-changing");
-    },reducedMotion.matches?0:260);
+    if(member.image){
+      const image=document.createElement("img");
+      image.src=member.image;
+      image.alt=member.name;
+      image.loading="eager";
+      image.decoding="async";
+      photo.appendChild(image);
+    }else{
+      photo.textContent=member.name.split(" ").map(part=>part[0]).join("");
+    }
+
+    const name=document.createElement("h3");
+    name.className="committee-carousel-name";
+    name.textContent=member.name;
+
+    const role=document.createElement("p");
+    role.className="committee-carousel-role";
+    role.textContent=member.role;
+
+    const line=document.createElement("span");
+    line.className="committee-carousel-line";
+    line.setAttribute("aria-hidden","true");
+
+    slide.append(photo,name,role,line);
+    return slide;
   }
 
-  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function initialise(){
+    carousel.replaceChildren(
+      makeMember(members[(current-1+members.length)%members.length],"left"),
+      makeMember(members[current],"center"),
+      makeMember(members[(current+1)%members.length],"right"),
+      makeMember(members[(current+2)%members.length],"entering")
+    );
+  }
+
+  function advance(){
+    if(moving||document.hidden||reducedMotion.matches)return;
+    moving=true;
+
+    const left=carousel.querySelector(".left");
+    const center=carousel.querySelector(".center");
+    const right=carousel.querySelector(".right");
+    const entering=carousel.querySelector(".entering");
+    if(!left||!center||!right||!entering){moving=false;return;}
+
+    left.className="committee-carousel-member exiting";
+    center.className="committee-carousel-member left";
+    right.className="committee-carousel-member center";
+    entering.className="committee-carousel-member right";
+
+    current=(current+1)%members.length;
+
+    window.setTimeout(function(){
+      const outgoing=carousel.querySelector(".exiting");
+      if(outgoing)outgoing.remove();
+
+      const nextIndex=(current+2)%members.length;
+      carousel.appendChild(makeMember(members[nextIndex],"entering"));
+      moving=false;
+    },1100);
+  }
+
+  function stop(){
+    if(timer){clearInterval(timer);timer=null;}
+  }
+
   function start(){
     stop();
-    if(document.visibilityState==="visible"){
-      timer=setInterval(function(){
-        current=(current+1)%members.length;
-        displayMember(current);
-      },2500);
+    if(!document.hidden&&!reducedMotion.matches){
+      timer=setInterval(advance,3500);
     }
   }
 
-  function waitForPhotos(){
-    const pending=preloadedImages.filter(Boolean).map(img=>{
-      if(typeof img.decode==="function")return img.decode().catch(()=>{});
-      if(img.complete)return Promise.resolve();
-      return new Promise(resolve=>{
-        img.addEventListener("load",resolve,{once:true});
-        img.addEventListener("error",resolve,{once:true});
-      });
-    });
-    Promise.all(pending).then(start);
-  }
+  members.forEach(member=>{
+    if(member.image){
+      const image=new Image();
+      image.src=member.image;
+    }
+  });
+
+  initialise();
+  start();
 
   document.addEventListener("visibilitychange",function(){
-    if(document.visibilityState==="visible")start();
-    else stop();
+    if(document.hidden)stop();
+    else start();
   });
-  waitForPhotos();
+
+  if(typeof reducedMotion.addEventListener==="function"){
+    reducedMotion.addEventListener("change",start);
+  }
 })();
 </script>
 
