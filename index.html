@@ -607,6 +607,13 @@ h2{
   filter:blur(8px);
   z-index:0;
 }
+.committee-carousel-member.exiting{
+  left:-18%;
+  transform:translateX(-50%) scale(.42);
+  opacity:0;
+  filter:blur(8px);
+  z-index:0;
+}
 .committee-carousel-photo{
   width:176px;
   height:176px;
@@ -658,6 +665,7 @@ h2{
   .committee-carousel-member.center{left:50%;transform:translateX(-50%) scale(1);}
   .committee-carousel-member.right{left:92%;transform:translateX(-50%) scale(.58);opacity:.30;}
   .committee-carousel-member.entering{left:125%;}
+  .committee-carousel-member.exiting{left:-25%;}
   .committee-carousel-photo{width:150px;height:150px;}
   .committee-carousel-name{font-size:20px;margin-top:19px;}
   .committee-carousel-role{font-size:12px;}
