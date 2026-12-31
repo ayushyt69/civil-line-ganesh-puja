@@ -1,5 +1,9 @@
 [
   {
+    "message": "Committee information updated.",
+    "date": "2026-12-31T16:12+05:30"
+  },
+  {
     "message": "Photo gallery page updated.",
     "date": "2026-12-31T14:39+05:30"
   },
@@ -41,10 +45,6 @@
   },
   {
     "message": "Website photos and visuals refreshed.",
-    "date": "2026-11-18T03:10+05:30"
-  },
-  {
-    "message": "Puja information updated.",
     "date": "2026-11-18T03:10+05:30"
   }
 ]
